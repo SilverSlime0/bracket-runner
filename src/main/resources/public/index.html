@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bracket Runner</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <main class="max-w-6xl mx-auto p-6 space-y-6">
+    <header class="flex items-center justify-between">
+      <h1 class="text-2xl font-semibold">Bracket Runner</h1>
+      <button id="reset" type="button" class="hidden text-sm text-gray-500 hover:text-gray-900 underline">Reset</button>
+    </header>
+
+    <!-- Create -->
+    <section id="create-section" class="hidden">
+    <form id="create-form" class="flex items-start gap-3" novalidate>
+      <label for="size" class="pt-1.5 text-sm">Size</label>
+      <div>
+        <input id="size" type="text" inputmode="numeric" autocomplete="off" placeholder="8"
+               class="w-24 px-2 py-1 border border-gray-300 rounded bg-white outline-none focus:border-gray-500">
+        <p id="size-msg" class="mt-1 text-xs text-gray-500">Power of 2 between 2 and 64</p>
+      </div>
+      <button id="create" type="submit" disabled
+              class="px-3 py-1 rounded bg-gray-900 text-white disabled:opacity-30">Create</button>
+    </form>
+    </section>
+
+    <!-- PopulatE -->
+    <section id="populate-section" class="hidden space-y-2">
+      <label for="names" id="names-label" class="block text-sm"></label>
+      <textarea id="names" rows="8" placeholder="One name per line"
+                class="block w-72 px-2 py-1 border border-gray-300 rounded bg-white outline-none focus:border-gray-500"></textarea>
+      <div class="flex items-center gap-3">
+        <button id="populate" type="button" disabled
+                class="px-3 py-1 rounded bg-gray-900 text-white disabled:opacity-30">Populate</button>
+        <span id="names-msg" class="text-xs text-gray-500"></span>
+      </div>
+    </section>
+
+    <p id="error" class="hidden text-sm text-red-600"></p>
+
+    <!-- Simulate -->
+    <section id="bracket" class="hidden overflow-x-auto pb-4"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
